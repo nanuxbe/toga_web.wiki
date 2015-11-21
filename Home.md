@@ -1,6 +1,6 @@
 # Welcome to the Toga Web wiki.
 
-## What is Toga Web
+## What is Toga Web?
 
 This application is an attempt at finding a new way for Django Generic Class-Based views to embrace the future of the web and be:
 
@@ -30,6 +30,7 @@ To stay true to Django, it should also be possible to use this new project to cr
 - Although classes for an AngularJS renderer will be different than the ones for an HTML render This is what we came up with for a pure HTML rendered, they should inherit from the same base classes and have a relatively similar syntax.
 - as CBV's are used in Django using `as_view()`, it seemed fit to use `as_component()` to create ephemeral instances of the components during the rendering process. A POC of this concept as been validated by @jrief during the sprints
 - the list_display syntax is a reference to Django Admin's `list_display` and has been validated as being used by @nanuxbe on another (EmberJS-centric) project
+- in the spirit of Django the sytax that we have agreed upon is to stay close to te one used in Django Forms.
 
 Here is an the syntax we are aiming for (in this example, we are recreating GitHub profile page):
 
@@ -81,11 +82,13 @@ class TabComponent(ComponentCollection, TemplateView):
 
 
 class ContributionsTab(TabComponent):
-    components = [
-        PopularRepoList,
-        ContributedToList,
-        ConttributionsList,
-    ]
+    
+    popular_repo = PopularRepoList()
+    contributed_to = ContributedToList()
+    contributions = ConttributionsList()
+
+    class Meta:
+        template_name = 'component-tab.html'
 
 
 class PopularRepoList(ListComponent):
@@ -106,4 +109,3 @@ class PopularRepoList(ListComponent):
             }
         ]
 ```
-
