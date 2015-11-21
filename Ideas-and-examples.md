@@ -7,7 +7,7 @@ This is a screenshot of a web application (Django + DRF + EmberJS) which should 
 
 In this screenshot, there are 4 Django models in action, all editable (and 2 listable) i a single page:
 
-![Admin form allowing to edit 4 different models](https://www.levit.be/uploads/Screenshot_2015-11-21_10-00-52.png)
+![Admin form allowing to edit 4 different models](https://www.levit.be/uploads/Screenshot_2015-11-21_10-00-52-bis.png)
 
 
 ## Djember (application framework)
